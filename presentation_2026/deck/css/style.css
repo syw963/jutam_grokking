@@ -47,6 +47,11 @@ section #mdl{width:1740px;height:800px;margin-top:14px}#mcap{position:absolute;l
 .off .scope{margin-top:26px;font-size:30px}
 .ex{width:930px;margin:36px 0 52px;padding:44px;border-radius:24px;background:var(--white);font-size:38px}.ex b{color:var(--ink)}.ex .ans{margin-top:22px;font-size:46px;color:var(--ink)}.ex strong{font-size:96px;line-height:1.1;margin-left:26px;vertical-align:-14px;color:var(--train);transition:color .3s}.ex strong.ok{color:var(--test)}
 .nums i{transition:background .3s,color .3s}.nums i.hot{background:#ffd76a;color:var(--ink)}.nums.out i.hot{background:var(--accent);color:#fff}#rule{font-size:50px;font-weight:600}#rule small{display:block;font-size:36px;font-weight:400;color:var(--muted);margin-top:14px}
+.guess{position:absolute;left:90px;right:90px;bottom:104px;margin:0;text-align:center;font-size:54px;font-weight:700;color:var(--train)}
+.ask.fin{top:186px;bottom:auto;padding:36px 60px 40px;height:216px}.fin small{font-size:40px}.fin+.sum{margin-top:300px}.fin+.sum li{margin-bottom:38px}
+/* 질문 대비용 예비 장 */
+.qna table{width:100%;margin-top:60px;border-collapse:collapse;font-size:42px}.qna th{text-align:left;font-size:32px;font-weight:600;color:var(--muted);padding:0 30px 16px}.qna td{padding:22px 30px;background:var(--white);border-bottom:6px solid var(--bg)}.qna td b{color:var(--test)}.qna td small{font-size:32px;color:var(--muted)}
+.qna ul,.qna ol{margin:56px 0 0;padding-left:50px;font-size:42px;line-height:1.4}.qna li{margin-bottom:24px;padding-left:12px}.qna li::marker{color:var(--accent)}.qna .eg{margin:50px 0 0;padding:44px 50px;border-radius:24px;background:var(--white);font-size:42px}.qna .eg b{color:var(--test)}
 .lim{position:absolute;left:90px;bottom:150px;margin:0;font-size:36px;color:var(--muted)}
 /* 진행 막대: js/deck.js가 data-part로 만든다 */
 #bar{position:absolute;left:90px;right:90px;bottom:28px;display:flex;gap:10px;font-size:24px;color:var(--muted);transition:opacity .3s}

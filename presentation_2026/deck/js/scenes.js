@@ -7,7 +7,7 @@
   const rule=k=>{r=k;['in','out'].forEach((id,j)=>[...document.getElementById(id).children].forEach((e,i)=>e.classList.toggle('hot',R[k][j].includes(i))));document.getElementById('rule').innerHTML=R[k][2]};
   window.RULE={enter(end){rule(end?3:0)},leave(){},next(){if(r===3)return false;rule(r+1);return true},prev(){if(!r)return false;rule(r-1);return true}};
   // 덧셈표: 그림은 줄여 그리고 칸 수는 실제 값 n(n+1)/2
-  document.getElementById('tables').innerHTML=[[23,7,34],[50,12,30],[101,20,24]].map(([n,r,s])=>{
+  document.getElementById('tables').innerHTML=[[23,7,28],[50,12,25],[101,20,20]].map(([n,r,s])=>{
     let q='';for(let i=0;i<r;i++)for(let j=i;j<r;j++)q+=`<rect x="${j*s+1}" y="${i*s+1}" width="${s-2}" height="${s-2}" fill="#bcd4f0"/>`;
     return `<div><svg width="${r*s}" height="${r*s}" aria-hidden="true">${q}</svg><b>숫자 1~${n}</b><span>${(n*(n+1)/2).toLocaleString('ko-KR')}칸</span></div>`}).join('');
   // 예제 수와 경계: 숫자 50개, 이웃 덧셈, 조건마다 10번 (연구 기록 E12). 가로 위치는 실제 예제 수 비율

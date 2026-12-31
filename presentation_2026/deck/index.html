@@ -69,6 +69,7 @@
   <h2>덧셈표의 칸 수</h2>
   <p class="lead">숫자가 많아지면 알아내야 할 덧셈도 늘어난다<small>2 + 37과 37 + 2는 같은 칸으로 센다</small></p>
   <div class="tables" id="tables"></div>
+  <p class="guess" data-step>덧셈표가 4배 커지면, 예제도 4배 필요할까?</p>
 </section>
 
 <section data-part="3">
@@ -93,7 +94,7 @@
   <div class="grok off">
     <div><p>일부러 오답을 넣은 예제 205개</p><div id="wrong"></div><p class="key"><i class="bad"></i>외운 오답 <i class="ok"></i>원래 정답</p></div>
     <div>
-      <button id="sw" aria-pressed="true"><span>모델의 한 부분 (2층 attention)</span><u></u><b></b></button>
+      <button id="sw" aria-pressed="true"><span>2층의 다른 칸 보기 (attention)</span><u></u><b></b></button>
       <div class="ex"><p>입력 <b>2, 37</b> → 정답 <b>40</b>, 넣은 오답 <b>29</b></p><p class="ans">모델의 답 <strong id="ans"></strong></p></div>
       <div class="score"><p class="tr">외운 오답<b id="o0"></b></p><p class="te">원래 정답<b id="o1"></b></p><p>처음 보는 문제<b id="o2"></b></p></div>
       <p class="scope">모델 1개에서 확인한 결과</p>
@@ -113,12 +114,13 @@
 
 <section data-part="5">
   <h2>정리</h2>
+  <p class="ask fin"><small>AI는 문제를 몇 개 봐야 규칙을 깨닫는가</small><span data-step data-last>배워야 할 덧셈표의 칸 수로 계산할 수 있다</span></p>
   <ol class="sum">
     <li>AI는 다 외우고 한참 뒤에 규칙을 알아냈다</li>
-    <li data-step>필요한 예제 수는 덧셈표의 칸 수로 예측할 수 있다</li>
+    <li data-step>필요한 예제 수는 칸 수에 그대로 비례하지 않았다</li>
     <li data-step>규칙은 남기고 외운 오답만 끌 수 있었다</li>
   </ol>
-  <p class="lim" data-step>작은 Transformer와 숫자 수열 과제에서 확인한 결과</p>
+  <p class="lim">작은 Transformer와 숫자 수열 과제에서 확인한 결과</p>
 </section>
 
 <section class="dark cover end" data-title="감사합니다">
@@ -128,12 +130,68 @@
   <svg id="endt" width="640" height="640" aria-hidden="true"></svg>
 </section>
 
+<!-- 질문 대비용 예비 장: 다음 버튼으로는 넘어가지 않고 숫자 키 1~4나 폰의 Q 버튼으로 연다. 수치는 최종보고서 3.3, 4.1, 4.2, 5.2, 5.3절 -->
+<section class="qna" data-backup data-title="왜 4배가 아니라 약 2.9배인가">
+  <h2>왜 4배가 아니라 약 2.9배인가</h2>
+  <table>
+    <tr><th>숫자</th><th>덧셈표</th><th>필요한 예제</th><th>한 칸당 예제</th></tr>
+    <tr><td>1~23</td><td>276칸</td><td>약 211개</td><td><b>0.76개</b></td></tr>
+    <tr><td>1~50</td><td>1,275칸</td><td>약 623개</td><td><b>0.49개</b></td></tr>
+    <tr><td>1~101</td><td>5,151칸</td><td>약 2,063개</td><td><b>0.40개</b></td></tr>
+  </table>
+  <ul>
+    <li>표가 클수록 한 칸에 필요한 예제가 줄어든다</li>
+    <li>이유는 아직 모른다. 표가 커져도 덧셈의 규칙성은 같기 때문일 수 있다</li>
+    <li>2.9배는 법칙으로 계산한 값. 1~50과 1~101의 실제 값끼리 비교하면 약 3.3배</li>
+  </ul>
+</section>
+
+<section class="qna" data-backup data-title="덧셈이 아닌 규칙에서도 되는가">
+  <h2>덧셈이 아닌 규칙에서도 되는가</h2>
+  <table>
+    <tr><th>규칙</th><th>덧셈의 법칙과 비교한 예제 수</th></tr>
+    <tr><td>a + 3b</td><td>같은 법칙 <small>(법칙을 구할 때 함께 사용)</small></td></tr>
+    <tr><td>곱셈 <small>(숫자 개수가 소수)</small></td><td><b>0.66~0.87배</b></td></tr>
+    <tr><td>덧셈을 두 번 하는 규칙</td><td><b>약 2배</b></td></tr>
+  </table>
+  <ul>
+    <li>표가 클수록 예제가 더 필요한 것은 모두 같았다</li>
+    <li>숫자가 50개인 곱셈은 약 0.5배로, 칸 수가 같아도 표의 구조에 따라 달라진다</li>
+  </ul>
+</section>
+
+<section class="qna" data-backup data-title="ChatGPT 같은 큰 모델에도 맞는가">
+  <h2>ChatGPT 같은 큰 모델에도 맞는가</h2>
+  <table>
+    <tr><th>모델</th><th>필요한 예제 수</th></tr>
+    <tr><td>약 8배 큰 모델</td><td>기본 모델의 <b>0.88~0.97배</b></td></tr>
+    <tr><td>GPT 방식의 작은 모델</td><td>기본 법칙의 <b>2.7~3.1배</b></td></tr>
+  </table>
+  <ul>
+    <li>실제 언어를 배우는 큰 모델에서는 확인하지 못했다</li>
+    <li>실험한 범위에서는 모델의 크기보다 구조의 영향이 컸다</li>
+    <li>두 모델 모두 표가 클수록 예제가 더 필요했다</li>
+  </ul>
+</section>
+
+<section class="qna" data-backup data-title="경계는 어떻게 정했는가">
+  <h2>경계는 어떻게 정했는가</h2>
+  <ol>
+    <li>처음 보는 문제를 95% 이상 맞히면 일반화한 것으로 판정한다</li>
+    <li>예제 수마다 시작값(seed)을 바꿔 3~10번 학습한다</li>
+    <li>절반이 일반화하는 예제 수를 경계로 한다</li>
+  </ol>
+  <p class="eg">561개에서 <b>0/10</b>, 663개에서 <b>8/10</b> → 두 값 사이를 로그 눈금의 직선으로 이어 <b>약 623개</b></p>
+  <ul><li>반복이 3~10번이라 경계에는 오차가 있다</li></ul>
+</section>
+
 <div id="bar"></div>
 </main>
 <nav id="pad" aria-label="발표 조작">
   <p><b id="pt"></b><span id="pn"></span></p>
   <div class="go"><button id="pp">이전</button><button id="pf">다음</button></div>
   <div class="jump" id="pj"></div>
+  <div class="jump" id="pq"></div>
   <button id="pr">이 장면 처음부터</button>
 </nav>
 <script src="js/dim-data.js"></script>

@@ -10,7 +10,7 @@ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),BL=[60,150,245],OR=[236,108,42];
 const shade=(k,s)=>`rgb(${k.map(v=>Math.round(cl(v*s,0,255))).join()})`;
 for(const q of D.cells){const k=q[8]>=.5?BL:OR;q.col=[shade(k,1.28),shade(k,.94),shade(k,.6)]}
 function txt(s,x,y,z,col=INK,w=400,al='left'){c.font=`${w} ${z}px ${F}`;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y);return c.measureText(s).width}
-let ck=0,f1=0,f2=0; // LAW의 확인 단계: 0 법칙, 1 법칙이 예측한 값, 2 실제 값
+let ck=0,fq=0,f1=0,f2=0; // LAW의 단계(ck): 0 법칙, 1 표가 4배일 때의 답, 2 법칙이 예측한 값, 3 실제 값. fq는 1단계, f1·f2는 2·3단계가 나타난 정도
 let p=0,stop=7,play=true,last=0,clock=0,on=false;
 const LX=C=>420+1080*Math.log(C/200)/Math.log(35),LY=v=>880-600*Math.log(v/150)/Math.log(20);
 function draw(){
@@ -54,7 +54,12 @@ function draw(){
   let x=70;D.chips.forEach(([n,cnt],i)=>{const a=t[i];if(a<=0)return;const m=n==='오답'?'있음·없음':fmt(cnt[Math.max(kk,i+1)]);c.globalAlpha=a*fade;c.font=`600 28px ${F}`;const W=c.measureText(n).width,w2=(c.font=`800 28px ${F}`,c.measureText(m).width);c.fillStyle='#141a23';c.beginPath();c.roundRect(x,955,W+w2+46,54,27);c.fill();txt(n,x+18,992,28,MUT,600);txt(m,x+28+W,992,28,INK,800);x+=W+w2+60});
   c.globalAlpha=fade;for(const[X,k2,s]of[[70,'#3c96f5','일반화 (여러 번이면 절반 이상)'],[540,'#ec6c2a','일반화 못 함']]){c.fillStyle=k2;c.fillRect(X,1034,20,20);txt(s,X+32,1054,28,MUT)}
   if(p>2.9)txt('빛나는 칸이 실제로 실험한 조건. 모든 조합을 실험한 것은 아님',1850,1054,28,MUT,400,'right')}
- if(L>.55){c.globalAlpha=cl((L-.55)/.2)*(1-f1);txt('이 가운데 실험 '+fmt(D.law.length)+'번으로 찾은 법칙',960,112,58,INK,800,'center');const q='필요한 예제 수 ≈ 2.82 × (칸 수)';c.font=`500 38px ${F}`;const w=c.measureText(q).width,x=960-(w+62)/2;txt(q,x,176,38,MUT,500);txt('0.763',x+w+3,160,26,MUT,500)}
+ if(L>.55){c.globalAlpha=cl((L-.55)/.2)*(1-Math.max(fq,f1));txt('이 가운데 실험 '+fmt(D.law.length)+'번으로 찾은 법칙',960,112,58,INK,800,'center');const q='필요한 예제 수 ≈ 2.82 × (칸 수)';c.font=`500 38px ${F}`;const w=c.measureText(q).width,x=960-(w+62)/2;txt(q,x,176,38,MUT,500);txt('0.763',x+w+3,160,26,MUT,500)}
+ // 8번 장의 질문에 대한 답: 칸 수가 4배일 때 법칙의 값은 4^0.763 ≈ 2.9배
+ if(fq>0){const a=500,b=2000,xa=LX(a),xb=LX(b),ya=LY(2.82*a**.763),yb=LY(2.82*b**.763);c.globalAlpha=fq;
+  txt('덧셈표가 4배 커지면, 예제는 약 2.9배',960,112,58,INK,800,'center');txt('4배보다 적게 필요하다 (법칙으로 계산한 값)',960,176,38,MUT,500,'center');
+  c.strokeStyle='#ffb020';c.lineWidth=5;c.beginPath();c.moveTo(xa,ya);c.lineTo(xb,ya);c.lineTo(xb,yb);c.stroke();
+  txt('칸 수 4배',(xa+xb)/2,ya+54,42,'#ffb020',700,'center');txt('예제 약 2.9배',xb+24,(ya+yb)/2+14,42,'#ffb020',700)}
  // 법칙에 쓰지 않은 표(숫자 1~41, 861칸)로 확인. 실제 값은 E32 기본 모델, 6번씩 반복(490개 1/6, 665개 6/6의 로그 보간)
  if(f1>0){const x=LX(861),yl=LY(489),ya=LY(554);
   c.globalAlpha=f1;txt('법칙을 구할 때 쓰지 않은 표로 확인',960,112,58,INK,800,'center');txt('숫자 1~41, 덧셈표 861칸',960,176,38,MUT,500,'center');
@@ -63,17 +68,17 @@ function draw(){
   ring(x,yl);ring(1010,715);txt('법칙의 예측',1045,730,42,MUT,500);txt('약 489개',1290,730,48,INK,800);
   if(f2>0){c.globalAlpha=f2;dot(x,ya);dot(1010,783);txt('실제 결과',1045,798,42,MUT,500);txt('약 554개',1290,798,48,'#ffb020',800)}}
  c.globalAlpha=1}
-function frame(n){if(!on)return;const dt=Math.min(.05,(n-last)/1000);last=n;clock+=dt;if(play&&p<stop)p=Math.min(stop,p+dt/(p>=7?3.8:1.5));f1+=cl((ck>0)-f1,-dt/.4,dt/.4);f2+=cl((ck>1)-f2,-dt/.4,dt/.4);draw();requestAnimationFrame(frame)}
+function frame(n){if(!on)return;const dt=Math.min(.05,(n-last)/1000);last=n;clock+=dt;if(play&&p<stop)p=Math.min(stop,p+dt/(p>=7?3.8:1.5));fq+=cl((ck===1)-fq,-dt/.4,dt/.4);f1+=cl((ck>1)-f1,-dt/.4,dt/.4);f2+=cl((ck>2)-f2,-dt/.4,dt/.4);draw();requestAnimationFrame(frame)}
 function start(ctx,from,to){c=ctx;p=from;stop=to;play=true;if(!on){on=true;last=performance.now();requestAnimationFrame(frame)}}
 // 발표 화면에서 쓰는 네 가지 동작. next/prev는 더 갈 곳이 없으면 false를 돌려줘 슬라이드가 넘어간다. enter(true)는 뒤 장면에서 되돌아온 경우라 끝 상태로 연다
 window.DIM={
- enter(end){ck=f1=f2=0;start(CX.dim,end?7:0,7)},
+ enter(end){ck=fq=f1=f2=0;start(CX.dim,end?7:0,7)},
  leave(){on=false},
  next(){if(p>=7)return false;p=Math.min(7,Math.floor(p+1e-6)+1);play=false;return true},
  prev(){if(p<=.02)return false;p=Math.max(0,Math.ceil(p-1e-6)-1);play=false;return true}};
 window.LAW={
- enter(end){ck=end?2:0;f1=f2=end?1:0;start(CX.law,end?8:7,8)},
+ enter(end){ck=end?3:0;fq=0;f1=f2=end?1:0;start(CX.law,end?8:7,8)},
  leave(){on=false},
- next(){if(p<8){p=8;return true}if(ck===2)return false;ck++;return true},
+ next(){if(p<8){p=8;return true}if(ck===3)return false;ck++;return true},
  prev(){if(!ck)return false;ck--;return true}};
 })();
