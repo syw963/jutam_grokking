@@ -14,7 +14,7 @@
   const X=n=>121+(n-500)*3.5,B=610;
   document.getElementById('edge').innerHTML=`<path d="M160 ${B}H1580" stroke="#d8d8dc" stroke-width="3"/><text x="870" y="${B+106}">학습 예제 수 (개)</text>`
     +[[561,0],[663,8],[765,10],[867,10]].map(([n,g],k)=>`<g ${k?'data-step':''}>`+[...Array(10)].map((_,i)=>`<rect x="${X(n)-75}" y="${B-54-i*48}" width="150" height="41" rx="8" fill="${i<g?'#0066cc':'#dcdce1'}"/>`).join('')+`<text class="r" x="${X(n)}" y="${B-508}">${g}/10</text><text class="n" x="${X(n)}" y="${B+54}">${n}</text></g>`).join('')
-    +`<g data-step><path d="M${X(623)} 56V${B}" stroke="#c2410c" stroke-width="5" stroke-dasharray="14 10"/><text class="l" x="${X(623)}" y="40">경계 약 623개</text></g>`;
+    +`<g data-step><path d="M${X(623)} 56V${B}" stroke="#c2410c" stroke-width="5" stroke-dasharray="14 10"/><text class="l" x="${X(623)}" y="40">경계(절반이 일반화) 약 623개</text></g>`;
   // 마지막 장: 덧셈표 모양 장식
   let e='';for(let i=0;i<16;i++)for(let j=i;j<16;j++)e+=`<rect x="${j*40+2}" y="${i*40+2}" width="36" height="36" rx="6" fill="#2997ff" opacity="${(.12+.6*(j-i)/15).toFixed(2)}"/>`;
   document.getElementById('endt').innerHTML=e;

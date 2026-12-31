@@ -3,7 +3,7 @@
 (()=>{const D=window.DIM_DATA;
 const CX={dim:document.getElementById('dim').getContext('2d'),law:document.getElementById('law').getContext('2d')};let c=CX.dim;const F='"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
 const INK='#f1f4f8',MUT='#97a2b0',DIM='#566070';
-const LV=['학습 한 번','시작값(seed)을 바꿔서','예제 수를 바꿔서','규칙을 바꿔서','숫자 범위를 바꿔서','규제 세기를 바꿔서','모델을 바꿔서','일부러 오답을 섞어서'];
+const LV=['실험 한 번','시작값(seed) 바꾸기','예제 수 바꾸기','규칙 바꾸기','숫자 범위 바꾸기','규제 세기 바꾸기','모델 바꾸기','일부러 오답 넣기'];
 const BASE=D.base,SIZE=D.size,PITCH=[1.18,1.18,1.18,14.6,14.6,18,156],AX=[0,1,2,0,2,1,0]; // 변인마다 어느 방향으로 늘어나는지
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=u=>u<.5?4*u*u*u:1-(-2*u+2)**3/2,fmt=v=>Math.round(v).toLocaleString('ko-KR');
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),BL=[60,150,245],OR=[236,108,42];
@@ -50,14 +50,14 @@ function draw(){
  // 글자
  c.globalAlpha=1;const k=Math.min(7,Math.floor(p+.88)),kk=p<=.02?0:k;
  if(L<=0||fade>0){c.globalAlpha=fade;txt(LV[kk],70,118,68,INK,800);
-  const cnt=D.count,f=Math.floor(Math.min(p,7)),v=f>=7?cnt[7]:cnt[f]+(cnt[f+1]-cnt[f])*t[f];txt('학습 '+fmt(v)+'번',1850,118,76,INK,800,'right');
+  const cnt=D.count,f=Math.floor(Math.min(p,7)),v=f>=7?cnt[7]:cnt[f]+(cnt[f+1]-cnt[f])*t[f];txt('실험 '+fmt(v)+'번',1850,118,76,INK,800,'right');
   let x=70;D.chips.forEach(([n,cnt],i)=>{const a=t[i];if(a<=0)return;const m=n==='오답'?'있음·없음':fmt(cnt[Math.max(kk,i+1)]);c.globalAlpha=a*fade;c.font=`600 28px ${F}`;const W=c.measureText(n).width,w2=(c.font=`800 28px ${F}`,c.measureText(m).width);c.fillStyle='#141a23';c.beginPath();c.roundRect(x,955,W+w2+46,54,27);c.fill();txt(n,x+18,992,28,MUT,600);txt(m,x+28+W,992,28,INK,800);x+=W+w2+60});
   c.globalAlpha=fade;for(const[X,k2,s]of[[70,'#3c96f5','일반화 (여러 번이면 절반 이상)'],[540,'#ec6c2a','일반화 못 함']]){c.fillStyle=k2;c.fillRect(X,1034,20,20);txt(s,X+32,1054,28,MUT)}
-  if(p>2.9)txt('빛나는 칸이 실제로 학습한 조건. 모든 조합을 실험한 것은 아님',1850,1054,28,MUT,400,'right')}
- if(L>.55){c.globalAlpha=cl((L-.55)/.2)*(1-f1);txt('이 가운데 '+fmt(D.law.length)+'번이 찾아낸 식 하나',960,112,58,INK,800,'center');const q='필요한 예제 수 ≈ 2.82 × (칸 수)';c.font=`500 38px ${F}`;const w=c.measureText(q).width,x=960-(w+62)/2;txt(q,x,176,38,MUT,500);txt('0.763',x+w+3,160,26,MUT,500)}
+  if(p>2.9)txt('빛나는 칸이 실제로 실험한 조건. 모든 조합을 실험한 것은 아님',1850,1054,28,MUT,400,'right')}
+ if(L>.55){c.globalAlpha=cl((L-.55)/.2)*(1-f1);txt('이 가운데 실험 '+fmt(D.law.length)+'번으로 찾은 법칙',960,112,58,INK,800,'center');const q='필요한 예제 수 ≈ 2.82 × (칸 수)';c.font=`500 38px ${F}`;const w=c.measureText(q).width,x=960-(w+62)/2;txt(q,x,176,38,MUT,500);txt('0.763',x+w+3,160,26,MUT,500)}
  // 법칙에 쓰지 않은 표(숫자 1~41, 861칸)로 확인. 실제 값은 E32 기본 모델, 6번씩 반복(490개 1/6, 665개 6/6의 로그 보간)
  if(f1>0){const x=LX(861),yl=LY(489),ya=LY(554);
-  c.globalAlpha=f1;txt('법칙에 쓰지 않은 표로 확인',960,112,58,INK,800,'center');txt('숫자 1~41, 덧셈표 861칸',960,176,38,MUT,500,'center');
+  c.globalAlpha=f1;txt('법칙을 구할 때 쓰지 않은 표로 확인',960,112,58,INK,800,'center');txt('숫자 1~41, 덧셈표 861칸',960,176,38,MUT,500,'center');
   c.strokeStyle='#8fa0b5';c.lineWidth=3;c.setLineDash([10,9]);c.beginPath();c.moveTo(x,LY(150));c.lineTo(x,yl+16);c.stroke();c.setLineDash([]);
   const ring=(X,Y)=>{c.fillStyle='#07090d';c.strokeStyle=INK;c.lineWidth=5;c.beginPath();c.arc(X,Y,14,0,7);c.fill();c.stroke()},dot=(X,Y)=>{c.fillStyle='#ffb020';c.beginPath();c.arc(X,Y,14,0,7);c.fill()};
   ring(x,yl);ring(1010,715);txt('법칙의 예측',1045,730,42,MUT,500);txt('약 489개',1290,730,48,INK,800);
