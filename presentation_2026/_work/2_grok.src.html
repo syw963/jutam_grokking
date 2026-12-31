@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>먼저 깨닫고, 정리는 그 뒤에</title><style>/*BASE*/
+main{padding:14px 20px;max-width:1720px}canvas{width:100%;display:block;border-radius:14px;max-height:calc(100vh - 96px);object-fit:contain}
+.ctl{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}.ctl input{flex:1;min-width:200px;width:auto}#pl{min-width:104px}</style></head><body><main>
+<canvas id="cv" width="1920" height="1080" role="img" aria-label="왼쪽은 정확도 곡선, 오른쪽은 숫자 임베딩의 PCA 산점도"></canvas>
+<div class="ctl"><button id="pl">일시정지</button><input id="sl" type="range" min="0" max="1000" value="0" aria-label="학습 step"><span id="runs"></span></div></main>
+<script>const RUNS=/*DATA*/;
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),F='"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+const COL={ink:'#f1f4f8',ink2:'#a3adba',ink3:'#6d7785',blue:'#338ced',orange:'#e76624',aqua:'#00a888',bg:'#0a0d12',panel:'#0f131a',grid:'#1d2430'};
+let D=RUNS[0],t=0,play=true;const fmt=v=>Math.round(v).toLocaleString('ko-KR');
+const lo=10,hi=50000,DUR=26,HOLD=3; // 재생 시간(초)
+const MID=5000,UM=.5; // 뒤쪽 절반의 재생 시간을 step 5,000 이후에 쓴다(축 눈금은 그대로)
+const st=u=>u<=0?lo:u<UM?lo*(MID/lo)**(u/UM):MID*(hi/MID)**Math.min(1,(u-UM)/(1-UM));
+function at(s){let a=0,b=D.step.length-1;while(b-a>1){const m=a+b>>1;D.step[m]<=s?a=m:b=m}const p=D.step[a],q=D.step[b];return[a,b,Math.max(0,Math.min(1,p<=0?(s-p)/(q-p):Math.log(s/p)/Math.log(q/p)))]}
+const mixv=(A,[a,b,w])=>A[a]+(A[b]-A[a])*w;
+function txt(s,x,y,z,col=COL.ink,w=400,al='left'){c.font=`${w} ${z}px ${F}`;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)}
+function box(x,y,w,h){c.fillStyle=COL.panel;c.strokeStyle='#232a35';c.lineWidth=1.5;c.beginPath();c.roundRect(x,y,w,h,18);c.fill();c.stroke()}
+const X0=150,X1=905,X=s=>X0+(X1-X0)*Math.log(Math.max(s,lo)/lo)/Math.log(hi/lo);
+const hue=a=>`oklch(0.76 0.16 ${(a*360+20)%360})`;
+function chart(y0,y1,series,s,title,ticks){txt(title,X0-70,y0-34,27,COL.ink,700);
+ for(const v of[0,.5,1]){const y=y1-(y1-y0)*v;c.strokeStyle=COL.grid;c.lineWidth=1.5;c.beginPath();c.moveTo(X0,y);c.lineTo(X1,y);c.stroke();txt(ticks(v),X0-14,y+8,22,COL.ink2,400,'right')}
+ for(const[A,col,lw]of series){c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='round';c.beginPath();const w=at(s);for(let i=0;i<=w[0];i++){if(D.step[i]<lo)continue;c.lineTo(X(D.step[i]),y1-(y1-y0)*A[i])}const y=y1-(y1-y0)*mixv(A,w);c.lineTo(X(s),y);c.stroke();c.fillStyle=col;c.beginPath();c.arc(X(s),y,9,0,7);c.fill();c.strokeStyle=COL.panel;c.lineWidth=2.5;c.stroke()}}
+function draw(u){t=u;const s=st(u),w=at(s),g=D.gen,done=g&&s>=g;
+ c.fillStyle=COL.bg;c.fillRect(0,0,1920,1080);
+ txt(D.title,48,78,52,COL.ink,800);
+ txt(`두 수의 덧셈을 배우는 모델 · 숫자 50개 · 학습 예제 ${fmt(D.N)}개`,50,122,26,COL.ink2);
+ txt('step '+fmt(s),1872,84,52,COL.ink,700,'right');
+ box(40,150,900,790);box(960,150,920,790);
+ // 일반화 이후 구간
+ if(done){c.fillStyle='rgba(51,140,237,.09)';c.fillRect(X(g),240,X(s)-X(g),610)}
+ chart(240,500,[[D.train,COL.orange,7],[D.test,COL.blue,4]],s,'정답률',v=>v*100+'%');
+ let lx=X0+190;for(const[n,col]of[['외운 문제 (train)',COL.orange],['처음 보는 문제 (test)',COL.blue]]){c.fillStyle=col;c.fillRect(lx,212-14,26,6);txt(n,lx+36,213,23,COL.ink2);lx+=250}
+ chart(620,850,[[D.ring,'rgba(0,168,136,.38)',2],[D.med,COL.aqua,5]],s,'임베딩이 원에 가까운 정도 (매 시점 새로 잰 값)',v=>v.toFixed(1));
+ for(const v of[10,100,1000,10000,50000])txt(fmt(v),X(v),884,22,COL.ink2,400,v==50000?'right':'center');
+ txt('학습 step (로그 눈금)',(X0+X1)/2,920,22,COL.ink2,400,'center');
+ for(const[v,l,yy]of[[D.gen,'깨달음',530],[D.r90,'뚜렷한 원',578]])if(v&&s>=v){c.strokeStyle=COL.ink;c.setLineDash([7,7]);c.lineWidth=2;c.beginPath();c.moveTo(X(v),240);c.lineTo(X(v),500);c.moveTo(X(v),620);c.lineTo(X(v),850);c.stroke();c.setLineDash([]);const m=`${l} · step ${fmt(v)}`;c.font=`700 23px ${F}`;const W=c.measureText(m).width,x=Math.min(X(v)+10,X1-W-6);c.fillStyle=COL.panel;c.fillRect(x-4,yy-24,W+8,32);txt(m,x,yy,23,COL.ink,700)}
+ // PCA
+ txt('숫자 1~50의 임베딩 (PCA 2차원)',1000,206,27,COL.ink,700);
+ const cx=1420,cy=570,R=350/D.max,[a,b,f]=w,pos=(k,i)=>[cx+D.P[k][2*i]*R,cy-D.P[k][2*i+1]*R];
+ const tail=[];for(let k=Math.max(0,a-14);k<=a;k++)tail.push(k);
+ for(let i=0;i<50;i++){const col=hue(i*D.k/50%1),p=pos(a,i),q=pos(b,i),x=p[0]+(q[0]-p[0])*f,y=p[1]+(q[1]-p[1])*f;
+  c.strokeStyle=col;c.globalAlpha=.3;c.lineWidth=3;c.beginPath();tail.forEach(k=>c.lineTo(...pos(k,i)));c.lineTo(x,y);c.stroke();c.globalAlpha=1}
+ for(let i=0;i<50;i++){const col=hue(i*D.k/50%1),p=pos(a,i),q=pos(b,i),x=p[0]+(q[0]-p[0])*f,y=p[1]+(q[1]-p[1])*f;
+  c.fillStyle=col;c.strokeStyle=COL.panel;c.lineWidth=2.5;c.beginPath();c.arc(x,y,20,0,7);c.fill();c.stroke();txt(i+1,x,y+7,20,'#0a0d12',700,'center')}
+ txt(`축은 원에 가장 가까운 step ${fmt(D.ax)}에 고정 (전체 분산의 ${D.var}%). 그래서 처음부터 모양이 조금 비친다.`,1420,920,19,COL.ink2,400,'center');
+ // 설명
+ const m=!done?(D.N<1000&&mixv(D.train,w)<.5?'아직 규칙을 모른다.':mixv(D.test,w)>.1?'처음 보는 문제도 맞히기 시작한다.':D.m[0]):!D.r90||s<D.r90?D.m[1]:s<=D.ax*1.1?D.m[2]:D.m[3];
+ txt(m,960,1000,38,COL.ink,700,'center');txt(D.foot,960,1046,24,COL.ink2,400,'center');
+ $('sl').value=Math.round(u*1000)}
+window.draw=draw;window.pick=i=>{D=RUNS[i];draw(t)};
+if(RUNS.length>1)RUNS.forEach((r,i)=>{const b=document.createElement('button');b.textContent='예제 '+fmt(r.N)+'개';b.setAttribute('aria-pressed',i==0);b.style.marginRight='8px';b.onclick=()=>{D=RUNS[i];[...$('runs').children].forEach((e,j)=>e.setAttribute('aria-pressed',i==j));clock=0;set(true)};$('runs').append(b)});
+let clock=0,last=0;function set(p){play=p;$('pl').textContent=p?'일시정지':'재생'}
+$('pl').onclick=()=>{if(!play&&clock>=DUR)clock=0;set(!play)};$('sl').oninput=e=>{clock=e.target.value/1000*DUR;set(false);draw(clock/DUR)};
+if(!location.hash.includes('still')){if(matchMedia('(prefers-reduced-motion:reduce)').matches){set(false);clock=DUR;draw(1)}else requestAnimationFrame(function f(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(play){clock+=dt;if(clock>=DUR+HOLD)clock=0;draw(Math.min(1,clock/DUR))}requestAnimationFrame(f)})}else draw(0);
+</script></body></html>

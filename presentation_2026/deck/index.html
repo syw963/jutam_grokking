@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>외우던 AI가 규칙을 깨닫는 조건</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+
+<section class="dark cover">
+  <h1>외우던 AI가<br>규칙을 깨닫는 조건</h1>
+  <p class="sub">필요한 예제 수의 법칙</p>
+  <p class="meta">EIDOS</p>
+</section>
+
+<section data-part="1" data-scene="RULE">
+  <h2>문제</h2>
+  <div class="io">
+    <b>입력</b><div class="nums" id="in"></div>
+    <b>출력</b><div class="nums out" id="out"></div>
+  </div>
+  <p class="cap" id="rule"></p>
+</section>
+
+<section data-part="1">
+  <h2>암기와 일반화</h2>
+  <div class="two">
+    <div class="card train"><h3>학습 예제</h3><p>정답과 함께 보여 준 예제 (train)</p><strong>이것만 맞힘 → 암기</strong></div>
+    <div class="card test" data-step><h3>처음 보는 문제</h3><p>보여 주지 않은 문제 (test)</p><strong>이것도 맞힘 → 일반화</strong></div>
+  </div>
+</section>
+
+<section data-part="2" data-scene="GROK">
+  <h2>일반화의 순간</h2>
+  <div class="grok">
+    <div><p>처음 보는 문제 240개 채점</p><div id="board"></div><p class="key"><i class="ok"></i>정답 <i></i>오답</p></div>
+    <div><div class="score"><p class="tr">학습 예제<b id="gtr"></b></p><p class="te">처음 보는 문제<b id="gte"></b></p><p>학습 횟수<b id="gst"></b></p></div><svg id="gsvg" width="930" height="560" role="img" aria-label="예제 768개로 학습한 기록의 정답률 곡선"></svg></div>
+  </div>
+</section>
+
+<section data-part="2">
+  <h2>예제 수와 경계</h2>
+  <div class="edge">
+    <p class="key">시작값을 바꿔 10번씩 학습 <i class="ok"></i>일반화 <i></i>외우기만 함</p>
+    <svg id="edge" width="1740" height="730" role="img" aria-label="예제 561개는 10번 중 0번, 663개는 8번, 765개와 867개는 10번 모두 일반화. 경계는 약 623개"></svg>
+  </div>
+</section>
+
+<section class="dark" data-scene="DIM">
+  <canvas id="dim" width="1920" height="1080" aria-label="학습 1번이 7가지 변인으로 늘어나 4,516번이 되는 애니메이션"></canvas>
+</section>
+
+<section data-part="3">
+  <h2>덧셈표의 칸 수</h2>
+  <div class="tables" id="tables"></div>
+</section>
+
+<section class="dark" data-scene="LAW">
+  <canvas id="law" width="1920" height="1080" aria-label="실험 가운데 510번이 점 9개로 모여 칸 수와 필요한 예제 수의 관계식이 되는 애니메이션"></canvas>
+</section>
+
+<section data-part="4" data-scene="OFF">
+  <h2>외운 오답 끄기</h2>
+  <div class="grok off">
+    <div><p>오답을 섞어 학습시킨 자리 205개</p><div id="wrong"></div><p class="key"><i class="bad"></i>외운 오답 <i class="ok"></i>원래 정답</p></div>
+    <div>
+      <button id="sw" aria-pressed="true"><span>2층 attention</span><u></u><b></b></button>
+      <div class="ex"><p>입력 <b>2, 37</b> → 정답 <b>40</b>, 섞은 오답 <b>29</b></p><p class="ans">모델의 답 <strong id="ans"></strong></p></div>
+      <div class="score"><p class="tr">외운 오답<b id="o0"></b></p><p class="te">원래 정답<b id="o1"></b></p><p>처음 보는 문제<b id="o2"></b></p></div>
+    </div>
+  </div>
+</section>
+
+<section data-part="5">
+  <h2>정리</h2>
+  <ol class="sum">
+    <li>외운 뒤 한참 지나 나타나는 일반화</li>
+    <li data-step>덧셈표의 칸 수로 예측하는 필요한 예제 수</li>
+    <li data-step>규칙은 남기고 끌 수 있는 외운 오답</li>
+  </ol>
+  <p class="lim" data-step>작은 Transformer와 숫자 수열 과제에서 확인한 결과</p>
+</section>
+
+<div id="bar"></div>
+</main>
+<script src="js/dim-data.js"></script>
+<script src="js/dim.js"></script>
+<script src="js/grok-data.js"></script>
+<script src="js/grok.js"></script>
+<script src="js/off.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

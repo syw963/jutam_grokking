@@ -64,8 +64,10 @@ CATALOG: dict[str, dict] = {
     # 1층 규칙 가족 (Rule Lab에는 없음)
     "REF": dict(title="참조 배선", modes=["sortnext", "sum", "first", "next", "perm", "map"],
                 default="first"),
+    # 1학기 계획의 정렬 기준 B: 1차 키 x mod 3, 2차 키 x (Rule Lab에는 없음)
+    "AM": dict(title="잉여류 정렬", modes=["residue"], default="residue"),
 }
-RULE_LAB_CODES = [c for c in CATALOG if c != "REF"]
+RULE_LAB_CODES = [c for c in CATALOG if c not in ("REF", "AM")]
 FN_KEYS = ["keep", "add", "mul", "pow", "mod", "reverse", "sum", "product"]
 DEFAULT_PARAMS = dict(c="2", k=None, a="2", b="3", t="10", period="2|5|3", fn="add", fc="2",
                       op="add", seed="0", tseed="0")
@@ -255,6 +257,8 @@ def apply_step(xs: list[int], step: Step, n: int, r):
                 else:
                     ys.append(s[lo]); lo += 1
                 take_high = not take_high
+    elif code == "AM":
+        ys = sorted(xs, key=lambda x: (x % 3, x))
     elif code == "B":
         k = _pos_int(step.p("k"), "이동량 k", zero=True) % m
         shift = k if mode == "left" else (m - k) % m

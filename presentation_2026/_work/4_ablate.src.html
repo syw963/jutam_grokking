@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오답 경로 끄기</title><style>/*BASE*/
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}@media(max-width:980px){.wrap{grid-template-columns:1fr}main{padding:18px}}
+.p{padding:20px 24px}.p h2{font-size:21px;margin:0 0 4px}.p p{margin:0 0 14px;color:var(--ink2);font-size:16px}
+#grid{display:grid;grid-template-columns:repeat(21,1fr);gap:5px}
+.c{aspect-ratio:1;border-radius:6px;background:var(--orange);display:grid;place-items:center;font-size:clamp(9px,.95vw,15px);font-weight:700;color:#160800;transition:background .35s,transform .35s,border-radius .35s;font-variant-numeric:tabular-nums}
+.c.ok{background:var(--blue);color:#03101f;border-radius:50%}.c.flip{transform:rotateY(90deg)}.c:hover{outline:2px solid var(--ink)}
+.top{display:flex;align-items:center;gap:22px;margin:0 0 16px;flex-wrap:wrap}
+#sw{font-size:21px;padding:13px 26px;font-weight:700}
+.net{display:flex;align-items:center;gap:9px;color:var(--ink2);font-size:16px}.b{border:1.5px solid #44546b;border-radius:9px;padding:9px 13px;color:var(--ink);transition:.4s;white-space:nowrap}.b.t{border-color:var(--orange)}.off .b.t{opacity:.45;border-style:dashed;border-color:#6d7785;text-decoration:line-through}
+.m{margin:0 0 26px}.m .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.m .l{font-size:18px}.m .v{font-size:50px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.tr{height:18px;background:#1d2430;border-radius:4px;overflow:hidden}.fi{height:100%;border-radius:0 4px 4px 0;transition:width .9s cubic-bezier(.3,0,.2,1)}
+.k{display:flex;gap:22px;margin-top:14px;color:var(--ink2);font-size:16px}.k i{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-2px;border-radius:4px;background:var(--orange)}.k i.o{background:var(--blue);border-radius:50%}
+</style></head><body><main>
+<h1>외운 오답이 지나는 길을 끄면, 오답만 사라지고 규칙은 남는다</h1>
+<p class="sub">학습 데이터에 오답 205개를 섞어 외우게 한 모델. 2층 attention의 출력을 평균값으로 바꿔 ‘끈’다.</p>
+<div class="top" id="top"><button id="sw"></button><div class="net"><span class="b">1층 attention</span>→<span class="b">1층 MLP</span>→<span class="b t">2층 attention</span>→<span class="b">2층 MLP</span>→ 답</div></div>
+<div class="wrap"><div class="panel p"><h2>오답을 섞은 205자리에서 모델이 낸 답</h2><p>칸 하나가 한 자리, 숫자는 모델의 실제 출력. 칸에 마우스를 올리면 문제가 보인다.</p><div id="grid"></div>
+<div class="k"><span><i></i>외운 오답</span><span><i class="o"></i>원래 정답</span></div></div>
+<div class="panel p"><div class="m"><div class="r"><span class="l">외운 오답을 그대로 낸 비율</span><span class="v num" id="v0"></span></div><div class="tr"><div class="fi" id="f0" style="background:var(--orange)"></div></div></div>
+<div class="m"><div class="r"><span class="l">그 자리에서 원래 정답을 낸 비율</span><span class="v num" id="v1"></span></div><div class="tr"><div class="fi" id="f1" style="background:var(--blue)"></div></div></div>
+<div class="m"><div class="r"><span class="l">처음 보는 문제 정답률</span><span class="v num" id="v2"></span></div><div class="tr"><div class="fi" id="f2" style="background:var(--aqua)"></div></div><p style="margin:9px 0 0" id="w"></p></div></div></div>
+<p class="note">E39 체크포인트 한 개(이웃 덧셈, n = 50, 예제 2,048개, 흩어진 오답 10%, weight decay 3, seed 0, 5만 step). 처음 보는 문제는 20,000개이고 다섯 칸을 모두 맞혀야 정답이다. 예제마다 흩어진 오답에 해당하는 결과이며, 같은 칸에 일관되게 넣은 오답은 이 방법으로 깨끗이 지워지지 않는다.</p></main><div id="tip"></div>
+<script>const D=/*DATA*/;const $=i=>document.getElementById(i),N=D.cells.length;let on=true;
+$('grid').innerHTML=D.cells.map((_,i)=>`<div class="c" data-i="${i}"></div>`).join('');const E=[...$('grid').children];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let tm=[];
+const pred=i=>(on?D.before:D.after).pred[i];
+function paint(e,i){const p=pred(i);e.textContent=p;e.classList.toggle('ok',p==D.cells[i].true)}
+const P=v=>{const t=(v*100).toFixed(1);return (v==1?'100':v==0?'0':t)+'%'};
+function set(first){tm.forEach(clearTimeout);tm=[];const r=on?D.before:D.after;
+ $('sw').textContent=on?'2층 attention 끄기':'2층 attention 다시 켜기';$('top').classList.toggle('off',!on);
+ [r.mem,r.fixed,r.test_exact].forEach((v,i)=>{$('v'+i).textContent=P(v);$('f'+i).style.width=v*100+'%'});
+ $('w').textContent=`20,000문제 중 틀린 문제 ${r.test_wrong_rows}개`;
+ E.forEach((e,i)=>{if(first||still){paint(e,i);return}const d=(i%21+Math.floor(i/21))*32;tm.push(setTimeout(()=>e.classList.add('flip'),d),setTimeout(()=>{paint(e,i);e.classList.remove('flip')},d+330))})}
+$('sw').onclick=()=>{on=!on;set()};
+const tip=$('tip');$('grid').onpointermove=v=>{const e=v.target.closest('.c');if(!e){tip.style.opacity=0;return}const i=+e.dataset.i,c=D.cells[i],a=c.x[c.pos],b=c.x[(c.pos+1)%5];
+ tip.innerHTML=`<b>입력 ${c.x.join(' ')}</b><br>${c.pos+1}번째 출력 칸: (${a} + ${b}) mod 50 + 1<br>원래 정답 <b>${c.true}</b> · 섞은 오답 <b>${c.wrong}</b><br>모델의 답 <b>${pred(i)}</b>`;tip.style.opacity=1;tip.style.left=Math.min(v.clientX+18,innerWidth-330)+'px';tip.style.top=Math.min(v.clientY+14,innerHeight-150)+'px'};
+$('grid').onpointerleave=()=>tip.style.opacity=0;set(true);</script></body></html>
