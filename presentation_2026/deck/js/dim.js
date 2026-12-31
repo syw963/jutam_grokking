@@ -1,5 +1,5 @@
-// 6번 장면(DIM): 조건을 하나씩 바꾸며 늘어나는 실험. 8번 장면(LAW): 그 실험에서 법칙의 점 9개가 모인다.
-// p가 0~7이면 6번, 7~8이면 8번
+// 7번 장면(DIM): 조건을 하나씩 바꾸며 늘어나는 실험. 8번 장면(LAW): 그 실험에서 법칙의 점 9개가 모인다.
+// p가 0~7이면 7번, 7~8이면 8번. 두 장면은 끊기지 않고 이어진다
 (()=>{const D=window.DIM_DATA;
 const CX={dim:document.getElementById('dim').getContext('2d'),law:document.getElementById('law').getContext('2d')};let c=CX.dim;const F='"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
 const INK='#f1f4f8',MUT='#97a2b0',DIM='#566070';
