@@ -35,6 +35,12 @@
   <p class="cap" id="rule"></p>
 </section>
 
+<section data-part="1" data-scene="MODEL">
+  <h2>직접 만들어 학습시킨 모델</h2>
+  <canvas id="mdl" width="3480" height="1600" aria-label="모델이 예제 하나에 답하고, 틀린 만큼 값을 고치며 240번 만에 학습 예제를 모두 맞히는 애니메이션"></canvas>
+  <p id="mcap"></p>
+</section>
+
 <section data-part="1">
   <h2>암기와 일반화</h2>
   <div class="two">
@@ -96,6 +102,16 @@
 </section>
 
 <section data-part="5">
+  <h2>연구의 의의</h2>
+  <p class="lead">규칙을 알아내는 데 필요한 예제 수를 계산하는 식을 세웠다</p>
+  <div class="use">
+    <div><p>덧셈표가 4배 커져도 예제는 약 2.9배면 된다<small>법칙으로 계산한 값</small></p><b>학습하기 전에 데이터를 얼마나 모을지 정한다</b></div>
+    <div data-step><p>다 외운 뒤 한참 지나 규칙을 알아낸다<small>학습 예제 100%일 때 처음 보는 문제는 0%</small></p><b>학습 예제 정답률만 보고 멈추지 않는다</b></div>
+    <div data-step><p>규칙을 알아낸 모델도 외운 오답을 낸다<small>오답을 넣은 예제에서 100% 그대로</small></p><b>학습 데이터의 틀린 답부터 걸러낸다</b></div>
+  </div>
+</section>
+
+<section data-part="5">
   <h2>정리</h2>
   <ol class="sum">
     <li>AI는 다 외우고 한참 뒤에 규칙을 알아냈다</li>
@@ -122,6 +138,8 @@
 </nav>
 <script src="js/dim-data.js"></script>
 <script src="js/dim.js"></script>
+<script src="js/model-data.js"></script>
+<script src="js/model.js"></script>
 <script src="js/grok-data.js"></script>
 <script src="js/grok.js"></script>
 <script src="js/off.js"></script>
