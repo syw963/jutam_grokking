@@ -1,4 +1,4 @@
-// 9번 장면: 2층 attention을 끄면(출력을 학습 예제 평균으로 바꾸면) 외운 오답이 원래 정답으로 돌아온다. → 또는 스위치 클릭
+// 외운 오답 끄기: 2층 attention을 끄면(출력을 학습 예제 평균으로 바꾸면) 외운 오답이 원래 정답으로 돌아온다. → 또는 스위치 클릭
 // 실제 기록: 예제 2,048개 중 205개에 오답을 한 칸씩 섞은 모델 하나(E39, weight decay 3, seed 0, 5만 step). _work/ablate_e39.json
 (()=>{const $=i=>document.getElementById(i),V=[['100%','0%','99.8%'],['0%','100%','100%']];
 $('wrong').innerHTML='<i></i>'.repeat(205);const cells=[...$('wrong').children];let off=false,T=[];

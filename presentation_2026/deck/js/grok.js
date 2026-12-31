@@ -1,4 +1,4 @@
-// 4번 장면: 외운 뒤 한참 지나 처음 보는 문제를 맞히는 순간. 데이터는 예제 768개로 학습한 실제 기록(_work/build_board.py)
+// 일반화의 순간: 외운 뒤 한참 지나 처음 보는 문제를 맞히는 순간. 데이터는 예제 768개로 학습한 실제 기록(_work/build_board.py)
 // → 외우는 데까지 재생하고 멈춤, → 나머지 재생, → 다음 슬라이드. 재생 중에 누르면 그 구간 끝으로 간다
 (()=>{const D=window.GROK_DATA,$=i=>document.getElementById(i),fmt=v=>Math.round(v).toLocaleString('ko-KR');
 const END=D.step.at(-1),STOP=[0,D.fit+25,END],W=930,X0=90,X1=905,Y0=40,Y1=470,X=s=>X0+(X1-X0)*s/END,Y=v=>Y1-(Y1-Y0)*v;

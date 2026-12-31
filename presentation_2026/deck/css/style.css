@@ -23,6 +23,10 @@ h2{font-size:62px;font-weight:600;line-height:1.2;letter-spacing:-.02em;margin:0
 .train h3{color:var(--train)}.test h3{color:var(--test)}
 .todo{margin-top:60px;height:690px;border:4px dashed var(--line);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:42px;line-height:1.6;color:var(--muted)}
 .todo b{color:var(--ink);font-size:34px;margin-bottom:16px}
+/* 연구 동기, 처음 세운 가설 */
+.why{margin:110px 0 0;padding-left:50px;font-size:48px;line-height:1.4}.why li{margin-bottom:50px;padding-left:12px}.why li::marker{color:var(--accent)}
+.ask{position:absolute;left:90px;right:90px;bottom:170px;margin:0;padding:52px 60px;border-radius:24px;background:var(--white);font-size:58px;font-weight:700}.ask small{display:block;margin-bottom:10px;font-size:34px;font-weight:600;color:var(--accent)}
+.hyp{margin-top:130px}.hyp .card{height:600px;padding:52px 60px}.hyp .card p{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px;font-size:42px}.hyp b{font-size:72px;color:var(--ink)}.hyp .re{color:var(--test)}.hyp .card strong{display:block;margin-top:44px}
 .lead{position:absolute;left:90px;top:190px;margin:0;font-size:44px;font-weight:600}.lead small{display:block;margin-top:10px;font-size:32px;font-weight:400;color:var(--muted)}
 .tables{display:flex;justify-content:space-between;align-items:flex-end;margin-top:90px;text-align:center}
 .tables div{width:30%}.tables svg{display:block;margin:0 auto 34px}.tables b{display:block;font-size:46px}.tables span{font-size:46px;font-weight:700;color:var(--test)}
@@ -54,5 +58,5 @@ body.pad #pad{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-i
 #pad p{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:18px}#pad span{color:#a1a1a6;white-space:nowrap}
 #pad button{font-family:inherit;font-size:17px;font-weight:600;color:#f5f5f7;background:#2a2b2f;border:0;border-radius:14px;min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}#pad button:active{opacity:.65}
 #pad .go{display:grid;grid-template-columns:1fr 2fr;gap:12px;flex:1;min-height:110px;max-height:240px}#pad .go button{font-size:24px;border-radius:20px}#pad #pf{background:var(--accent)}
-#pad .jump{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#pad .jump [aria-current=true]{background:#f5f5f7;color:#1d1d1f}
+#pad .jump{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}#pad .jump [aria-current=true]{background:#f5f5f7;color:#1d1d1f}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

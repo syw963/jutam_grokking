@@ -1,5 +1,5 @@
-// 7번 장면(DIM): 조건을 하나씩 바꾸며 늘어나는 실험. 8번 장면(LAW): 그 실험에서 법칙의 점 9개가 모인다.
-// p가 0~7이면 7번, 7~8이면 8번. 두 장면은 끊기지 않고 이어진다
+// 실험 장면(DIM): 조건을 하나씩 바꾸며 늘어나는 실험. 바로 다음인 법칙 장면(LAW): 그 실험에서 법칙의 점 9개가 모인다.
+// p가 0~7이면 DIM, 7~8이면 LAW. 두 장면은 끊기지 않고 이어진다
 (()=>{const D=window.DIM_DATA;
 const CX={dim:document.getElementById('dim').getContext('2d'),law:document.getElementById('law').getContext('2d')};let c=CX.dim;const F='"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
 const INK='#f1f4f8',MUT='#97a2b0',DIM='#566070';
@@ -10,7 +10,7 @@ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),BL=[60,150,245],OR=[236,108,42];
 const shade=(k,s)=>`rgb(${k.map(v=>Math.round(cl(v*s,0,255))).join()})`;
 for(const q of D.cells){const k=q[8]>=.5?BL:OR;q.col=[shade(k,1.28),shade(k,.94),shade(k,.6)]}
 function txt(s,x,y,z,col=INK,w=400,al='left'){c.font=`${w} ${z}px ${F}`;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y);return c.measureText(s).width}
-let ck=0,f1=0,f2=0; // 8번의 확인 단계: 0 법칙, 1 법칙이 예측한 값, 2 실제 값
+let ck=0,f1=0,f2=0; // LAW의 확인 단계: 0 법칙, 1 법칙이 예측한 값, 2 실제 값
 let p=0,stop=7,play=true,last=0,clock=0,on=false;
 const LX=C=>420+1080*Math.log(C/200)/Math.log(35),LY=v=>880-600*Math.log(v/150)/Math.log(20);
 function draw(){
