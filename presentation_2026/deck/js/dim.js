@@ -39,7 +39,7 @@ function draw(){
   for(const[[x,y],q,a]of V){c.globalAlpha=a*fade;
    if(r3>.01){c.fillStyle=q.col[0];quad(x-ay[0],y-ay[1],ax,az);const g=sy<0?-1:1;c.fillStyle=q.col[2];quad(x+g*ax[0],y+g*ax[1],az,ay)}
    c.fillStyle=q.col[1];quad(x-az[0],y-az[1],ax,ay)}
-  c.save();c.globalAlpha=.55*fade;c.globalCompositeOperation='lighter';c.filter=`blur(${p>3?9:16}px)`;c.drawImage(c.canvas,0,0);c.restore();
+  if('filter' in c){c.save();c.globalAlpha=.55*fade;c.globalCompositeOperation='lighter';c.filter=`blur(${p>3?9:16}px)`;c.drawImage(c.canvas,0,0);c.restore()} // 사파리는 canvas 흐림을 지원하지 않아 빛 번짐을 뺀다
  }
  if(L>0){const u=ez(cl((L-.12)/.45)),ln=ez(cl((L-.6)/.25)),g=cl((L-.45)/.15);
   c.globalAlpha=g;c.strokeStyle='#1d2430';c.lineWidth=2;for(const v of[200,500,1000,2000]){c.beginPath();c.moveTo(420,LY(v));c.lineTo(1500,LY(v));c.stroke();txt(fmt(v),400,LY(v)+10,28,MUT,400,'right')}

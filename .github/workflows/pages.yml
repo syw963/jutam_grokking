@@ -20,6 +20,8 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # 브라우저가 예전 css·js를 쓰지 않게 주소에 커밋 번호를 붙인다
+      - run: sed -i -E "s#(css/[a-z-]+\.css|js/[a-z-]+\.js)\"#\1?v=${GITHUB_SHA::7}\"#" presentation_2026/deck/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
