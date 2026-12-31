@@ -8,6 +8,7 @@ body{position:fixed;inset:0;height:auto} /* 무대의 원래 크기(1920)가 폰
 section{position:absolute;inset:0;padding:56px 90px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 section.on{opacity:1;visibility:visible}
 section.dark{padding:0}.cover{color:#fff}body.cover-on{background:var(--dark)}.cover{padding:0 160px!important}.cover .meta{font-size:30px;color:#a1a1a6;margin-top:80px}section canvas{display:block;width:1920px;height:1080px}
+.end h1{margin-top:365px}.end svg{position:absolute;right:160px;top:220px}
 h1{font-size:112px;font-weight:700;line-height:1.16;letter-spacing:-.03em;margin:300px 0 32px}
 h2{font-size:62px;font-weight:600;line-height:1.2;letter-spacing:-.02em;margin:0;padding-bottom:22px;border-bottom:2px solid var(--accent)}
 .sub{font-size:46px;font-weight:300;color:#a1a1a6;margin:0}
@@ -51,5 +52,5 @@ body.pad #pad{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-i
 #pad p{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:18px}#pad span{color:#a1a1a6;white-space:nowrap}
 #pad button{font-family:inherit;font-size:17px;font-weight:600;color:#f5f5f7;background:#2a2b2f;border:0;border-radius:14px;min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}#pad button:active{opacity:.65}
 #pad .go{display:grid;grid-template-columns:1fr 2fr;gap:12px;flex:1;min-height:110px;max-height:240px}#pad .go button{font-size:24px;border-radius:20px}#pad #pf{background:var(--accent)}
-#pad .jump{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#pad .jump [aria-current=true]{background:#f5f5f7;color:#1d1d1f}
+#pad .jump{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#pad .jump [aria-current=true]{background:#f5f5f7;color:#1d1d1f}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
